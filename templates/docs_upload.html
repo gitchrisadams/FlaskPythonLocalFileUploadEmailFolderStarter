@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document Uploads</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="app">
+
+    <a href="{{url_for('home')}}">Home</a>
+
+    <div class="form-section">
+
+      <form action="/docsUpload/{{email}}"  method="post" enctype="multipart/form-data">
+        <input type="file" name="file">
+        <input type="submit" value="Upload">
+      </form>
+
+    </div>
+    <div class="images-section">
+      {% for doc in docs %}
+        <a href="{{ url_for('serve_image_docs', filename=doc, email=email) }}" target="_blank" download={{doc}}>
+          {{ doc }}
+        </a>
+      {% endfor %}
+
+    </div>
+    
+  </div>
+</body>
+</html>
